@@ -1,0 +1,227 @@
+/* Шапка и подвал Fotolab. Размеры соответствуют странице /price. */
+.site-header,
+.site-nav,
+.site-mobile,
+.mobile-search,
+.site-footer {
+  font: 400 16px/24px Roboto, sans-serif;
+  word-break: break-word;
+}
+
+.site-header, .site-nav { display: none; }
+.site-header { background: #fcb912; color: #000; }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 36px 0;
+}
+
+.header-logo, .header-phone, .header-actions, .header-action {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.header-logo { flex-shrink: 0; }
+.header-phone, .header-action { gap: 8px; }
+.header-phone:hover, .header-action:hover { text-decoration: underline; }
+
+.header-search {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  height: 48px;
+  border: 1px solid #000;
+  border-radius: 4px;
+}
+
+.header-search input, .mobile-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  font: inherit;
+  color: #000;
+}
+
+.header-search input {
+  height: 100%;
+  padding: 8px 0 8px 16px;
+  background: transparent;
+}
+
+.header-search input::placeholder, .mobile-search input::placeholder { color: #000; opacity: 1; }
+
+.header-search button, .site-mobile button, .mobile-search button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.header-search button {
+  height: 100%;
+  margin: 0 8px 0 16px;
+  border-radius: 0 4px 4px 0;
+  background: #fcb912;
+}
+.header-actions { gap: 24px; justify-content: flex-end; min-width: 261px; }
+
+.site-nav, .site-mobile {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  color: white;
+  background: black;
+}
+
+.site-nav-list {
+  display: flex;
+  align-items: center;
+  margin-block: 0;
+  list-style: none;
+  padding: 0 0 4px;
+}
+
+.site-nav-list a {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 8px 0;
+  white-space: nowrap;
+}
+
+.site-nav-list a:hover { color: #d1d5db; }
+
+.mobile-bar, .mobile-brand, .mobile-actions { display: flex; align-items: center; }
+.site-mobile { height: 40px; }
+.mobile-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 40px;
+  padding: 0 16px;
+  justify-content: space-between;
+  background: #000;
+}
+.mobile-actions { gap: 16px; }
+.site-mobile svg, .mobile-search svg { display: block; }
+.mobile-menu-toggle { width: 30px; height: 30px; margin-right: 8px; }
+.mobile-menu-toggle[aria-expanded="false"] > :last-child,
+.mobile-menu-toggle[aria-expanded="true"] > :first-child { display: none; }
+
+.mobile-menu {
+  position: fixed;
+  inset: 40px 0 auto;
+  height: calc(100dvh - 40px);
+}
+
+.mobile-menu .mobile-menu-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  background: rgb(0 0 0 / 50%);
+}
+
+.mobile-menu-panel {
+  position: relative;
+  width: 90%;
+  height: 100%;
+  padding: 16px;
+  overflow: auto;
+  background: #fff;
+  color: #000;
+}
+
+.mobile-menu-panel ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px 5px 0;
+  border-bottom: 1px solid #d1d5db;
+  list-style: none;
+}
+
+.mobile-menu-panel li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.mobile-menu-panel .header-phone { margin-top: 16px; }
+
+.mobile-search {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: 90%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 24px;
+  margin: 0;
+  border: 0;
+  background: #f2f2f2;
+  color: #000;
+}
+
+.mobile-search::backdrop { background: rgb(0 0 0 / 50%); }
+.mobile-search-heading { display: flex; justify-content: space-between; align-items: center; }
+.mobile-search-heading button { padding: 0 8px; }
+.mobile-search form { display: flex; align-items: flex-start; margin-top: 16px; }
+.mobile-search input { height: 35px; border-radius: 4px 0 0 4px; background: white; padding: 0 8px; }
+.mobile-search form button { padding: 8px; border-radius: 0 4px 4px 0; background: #fcb912; color: #fff; }
+
+.site-footer { background: #000; color: #fff; }
+.site-footer a:hover { text-decoration: underline; }
+.footer-grid { display: flex; flex-wrap: wrap; }
+.footer-col { width: 100%; padding: 8px; }
+.footer-col p, .footer-brand { margin: 16px 0 0; }
+.footer-col p:first-child { margin-top: 0; }
+.footer-brand img, .footer-payments { display: block; }
+.footer-brand img { padding-bottom: 8px; }
+.footer-col .footer-social { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
+.footer-col .footer-apps { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 0; line-height: 0; }
+.footer-social img, .footer-apps img { display: inline; vertical-align: middle; }
+.footer-apps img { width: auto; height: 40px; }
+.footer-divider { height: 1px; border-bottom: 1px solid #fff; }
+.footer-base { padding: 24px 0; }
+.footer-base-inner { padding: 16px; color: #f2f2f2; }
+.footer-bottom { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+.footer-payment-box { width: fit-content; }
+.footer-legal { display: flex; flex-direction: column; gap: 16px; }
+.footer-legal-item { display: flex; }
+.footer-separator { margin: 0 8px; }
+
+@media (min-width: 640px) {
+  .footer-col { width: 50%; }
+  .footer-base-inner { padding-inline: 0; }
+  .footer-legal { gap: 0; }
+}
+
+@media (min-width: 1023px) {
+  .site-header { display: block; }
+  .footer-col { width: calc(100% / 3); }
+  .footer-bottom, .footer-legal { flex-direction: row; }
+}
+
+@media (min-width: 1024px) {
+  .site-nav { display: block; }
+  .site-mobile, .mobile-search { display: none; }
+  .footer-col { width: 25%; }
+  .footer-col p, .footer-brand { margin-top: 20px; }
+}
+@media (min-width: 1280px) { .footer-col { width: 20%; } }
+
+@media print {
+  .site-nav, .site-mobile { display: none; }
+}

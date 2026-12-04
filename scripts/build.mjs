@@ -234,7 +234,7 @@ const html = readSource('index.html')
 
 mkdirSync(dist, { recursive: true });
 writeFileSync(join(dist, 'index.html'), html, 'utf8');
-for (const name of ['styles.css', 'app.js', 'robots.txt']) {
+for (const name of ['styles.css', 'chrome.css', 'app.js', 'robots.txt']) {
   writeFileSync(join(dist, name), readSource(name), 'utf8');
 }
 

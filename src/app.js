@@ -30,8 +30,42 @@
   });
   openLinkedDetails();
 
-  const form = document.getElementById('price-search');
-  const input = document.getElementById('price-search-input');
+  const menuToggle = document.querySelector('.mobile-menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  const searchToggle = document.getElementById('mobile-search-toggle');
+  const searchDialog = document.getElementById('mobile-search');
+  const desktop = matchMedia('(min-width: 1024px)');
+  const forms = [...document.querySelectorAll('[data-price-search]')];
+
+  function showMenu(open) {
+    menu.hidden = !open;
+    menuToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  menuToggle.addEventListener('click', () => showMenu(menu.hidden));
+  menu.querySelector('.mobile-menu-backdrop').addEventListener('click', () => {
+    showMenu(false);
+    menuToggle.focus();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden) {
+      showMenu(false);
+      menuToggle.focus();
+    }
+  });
+  searchToggle.addEventListener('click', () => {
+    showMenu(false);
+    searchDialog.showModal();
+    searchDialog.querySelector('input').focus();
+  });
+  document.getElementById('mobile-search-close').addEventListener('click', () => searchDialog.close());
+  searchDialog.addEventListener('click', (event) => {
+    if (event.target === searchDialog && event.clientX < searchDialog.getBoundingClientRect().left) searchDialog.close();
+  });
+  desktop.addEventListener('change', () => {
+    showMenu(false);
+    searchDialog.close();
+  });
   const status = document.getElementById('search-status');
   const statusQuery = document.getElementById('search-query');
   const reset = document.getElementById('search-reset');
@@ -56,6 +90,7 @@
     toc.classList.toggle('is-searching', active);
     status.hidden = !active;
     statusQuery.textContent = query.trim();
+    forms.forEach((form) => { form.elements.q.value = query; });
 
     for (const { element, rows } of tables) {
       for (const { row, text } of rows) row.hidden = !terms.every((term) => text.includes(term));
@@ -72,29 +107,26 @@
     if (!active) savedDetails = undefined;
   }
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    apply(input.value);
-    if (input.value.trim()) toc.scrollIntoView({ block: 'start' });
-  });
-  input.addEventListener('input', () => {
-    if (!input.value.trim()) apply('');
-  });
-  input.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      input.value = '';
-      apply('');
-    }
-  });
+  for (const form of forms) {
+    const input = form.elements.q;
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      apply(input.value);
+      searchDialog.close();
+      if (input.value.trim()) toc.scrollIntoView({ block: 'start' });
+    });
+    input.addEventListener('input', () => {
+      if (!input.value.trim()) apply('');
+    });
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') apply('');
+    });
+  }
   reset.addEventListener('click', () => {
-    input.value = '';
     apply('');
-    input.focus();
+    (desktop.matches ? forms[0].elements.q : searchToggle).focus();
   });
 
   const query = new URLSearchParams(location.search).get('q');
-  if (query) {
-    input.value = query;
-    apply(query);
-  }
+  if (query) apply(query);
 })();
