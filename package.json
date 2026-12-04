@@ -1,0 +1,16 @@
+{
+  "name": "fotolab-price",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Прайс-лист Фотолаб: проявка и сканирование плёнки. Статический сайт для Netlify.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
