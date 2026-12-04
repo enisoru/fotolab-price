@@ -87,7 +87,7 @@
     const active = terms.length > 0;
     if (active && !savedDetails) savedDetails = new Map(details.map((item) => [item, item.open]));
 
-    toc.classList.toggle('is-searching', active);
+    toc.hidden = active;
     status.hidden = !active;
     statusQuery.textContent = query.trim();
     forms.forEach((form) => { form.elements.q.value = query; });
@@ -113,7 +113,7 @@
       event.preventDefault();
       apply(input.value);
       searchDialog.close();
-      if (input.value.trim()) toc.scrollIntoView({ block: 'start' });
+      if (!status.hidden) status.scrollIntoView({ block: 'start' });
     });
     input.addEventListener('input', () => {
       if (!input.value.trim()) apply('');

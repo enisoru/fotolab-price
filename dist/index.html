@@ -79,29 +79,26 @@
 
 
   <main id="top">
-    <section class="hero">
-      <div class="container">
-        <h1 class="hero-title">Проявка и сканирование</h1>
+    <div class="price-layout">
+      <header class="hero">
+        <h1 class="hero-title">Прайс лист</h1>
         <a class="btn" href="https://fotolab.ru/api/price/download">Скачать прайс лист</a>
-      </div>
-    </section>
+      </header>
 
-    <nav class="toc" aria-label="Разделы прайс-листа">
-      <div class="container">
+      <nav class="toc" aria-label="Разделы прайс-листа">
         <ul class="toc-list">
           <li><a href="#dev-scan">Проявка + сканирование</a></li>
           <li><a href="#dev">Только проявка</a></li>
           <li><a href="#scan">Только сканирование</a></li>
         </ul>
-        <span class="price-currency">Цены в рублях</span>
+        <p class="price-currency">Цены в рублях</p>
+      </nav>
+
+      <div class="content">
         <p class="search-status" id="search-status" aria-live="polite" hidden>
           Показаны позиции по запросу «<span id="search-query"></span>». <button type="button" class="link-button" id="search-reset">Сбросить</button>
         </p>
-      </div>
-    </nav>
-
-    <div class="container content">
-      <p class="search-empty" id="search-empty" hidden>Услуги по этому запросу не найдены.</p>
+        <p class="search-empty" id="search-empty" hidden>Услуги по этому запросу не найдены.</p>
 
   <section class="price-section" id="dev-scan">
     <header class="section-head"><h2 class="section-title">Проявка + сканирование</h2></header>
@@ -250,7 +247,8 @@
     </div>
   </section>
 
-      <p class="legal">Условия и сроки из прейскуранта ООО «ФотоЛаб.ру» от 04.09.2026. Цены указаны в рублях и могут меняться без предварительного уведомления.</p>
+        <p class="legal">Условия и сроки из прейскуранта ООО «ФотоЛаб.ру» от 04.09.2026. Цены указаны в рублях и могут меняться без предварительного уведомления.</p>
+      </div>
     </div>
   </main>
 
