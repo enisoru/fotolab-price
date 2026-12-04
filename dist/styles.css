@@ -52,9 +52,8 @@
   --line: #0d0d0d;
   --line-soft: #e7e2d4;
   --accent: #d9480f;
-  --nav-h: 48px;
+  --toc-offset: 72px;
   --radius: 4px;
-  --shadow: 0 18px 40px -28px rgba(0, 0, 0, 0.45);
 }
 
 /* ── База ───────────────────────────────────────────────────────────────── */
@@ -67,7 +66,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + 24px);
+  scroll-padding-top: var(--toc-offset);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -89,6 +88,16 @@ a {
 img {
   max-width: 100%;
   height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 h1,
@@ -227,15 +236,12 @@ h3 {
   height: 19px;
 }
 
-.header-action:hover span {
-  text-decoration: underline;
+.header-action[aria-disabled] {
+  opacity: 0.75;
 }
 
 /* Меню каталога */
 .site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
   background: var(--black);
 }
 
@@ -277,7 +283,8 @@ h3 {
 /* ── Заголовок страницы ─────────────────────────────────────────────────── */
 
 .hero {
-  padding: 40px 0 34px;
+  padding: clamp(24px, 4vw, 46px) 0 30px;
+  background: #fffcf4;
 }
 
 .breadcrumbs {
@@ -294,34 +301,26 @@ h3 {
 }
 
 .hero-title {
-  margin-bottom: 14px;
+  margin-bottom: 22px;
   font-family: Oswald, Impact, sans-serif;
-  font-size: clamp(40px, 6.5vw, 76px);
+  font-size: clamp(35px, 5.2vw, 66px);
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 0.95;
+  line-height: 1.05;
   text-transform: uppercase;
-}
-
-.hero-lead {
-  max-width: 660px;
-  margin: 0 0 26px;
-  color: #3b3b3b;
-  font-size: clamp(16px, 1.6vw, 19px);
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 34px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 14px 24px;
+  padding: 10px 16px;
   border: 1px solid transparent;
   border-radius: var(--radius);
   font-size: 15px;
@@ -352,36 +351,11 @@ h3 {
   color: #fff;
 }
 
-.hero-facts {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin: 0;
-  padding: 22px 0 0;
-  border-top: 1px solid #e6dfcc;
-}
-
-.hero-facts dt {
-  margin-bottom: 3px;
-  color: var(--muted);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-facts dd {
-  margin: 0;
-  font-family: Oswald, sans-serif;
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
 /* ── Навигация по разделам ─────────────────────────────────────────────── */
 
 .toc {
   position: sticky;
-  top: var(--nav-h);
+  top: 0;
   z-index: 40;
   border-top: 1px solid var(--line-soft);
   border-bottom: 1px solid var(--line-soft);
@@ -424,14 +398,20 @@ h3 {
   color: var(--black);
 }
 
-.toc-list a.is-active {
+.toc-list a[aria-current] {
   border-bottom-color: var(--yellow);
   color: var(--black);
 }
 
+.price-currency {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .search-status {
   display: none;
-  margin: 0;
+  margin: 12px 0;
   color: var(--muted);
   font-size: 13px;
 }
@@ -449,7 +429,7 @@ h3 {
 }
 
 .search-empty {
-  margin: 0 0 8px;
+  margin: 22px 0 8px;
   padding: 14px 18px;
   border-left: 3px solid var(--yellow);
   background: var(--yellow-soft);
@@ -471,6 +451,12 @@ h3 {
   cursor: pointer;
 }
 
+.text-link {
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
 /* ── Секции и таблицы ──────────────────────────────────────────────────── */
 
 .content {
@@ -478,7 +464,7 @@ h3 {
 }
 
 .price-section {
-  padding: 46px 0 54px;
+  padding: 34px 0 42px;
   border-bottom: 1px solid var(--line-soft);
 }
 
@@ -492,31 +478,27 @@ h3 {
 
 .section-head {
   display: flex;
-  align-items: flex-start;
-  gap: 18px;
-  margin-bottom: 26px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 15px;
 }
 
-.section-num {
-  flex: 0 0 auto;
-  margin-top: 5px;
-  padding: 6px 9px;
+.section-title::before {
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  margin-right: 0.36em;
   background: var(--black);
-  color: var(--yellow);
-  font-family: Oswald, sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.08em;
-  line-height: 1;
+  content: '';
 }
 
 .section-title {
-  margin-bottom: 8px;
   font-family: Oswald, sans-serif;
-  font-size: clamp(26px, 3.2vw, 40px);
+  font-size: clamp(25px, 3.2vw, 37px);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.05;
-  text-transform: uppercase;
 }
 
 .section-lead {
@@ -524,6 +506,10 @@ h3 {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
+}
+
+.scan-lead {
+  margin: 0 0 8px;
 }
 
 .table-wrap {
@@ -535,21 +521,18 @@ h3 {
 
 .price-table {
   width: 100%;
-  min-width: 620px;
   border-collapse: collapse;
   font-size: 15px;
 }
 
 .price-table thead th {
-  padding: 13px 16px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--line);
   background: var(--yellow);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 14px;
+  font-weight: 700;
   line-height: 1.35;
   text-align: left;
-  text-transform: uppercase;
   vertical-align: bottom;
 }
 
@@ -558,7 +541,7 @@ h3 {
 }
 
 .price-table thead th.num {
-  width: 18%;
+  width: 22%;
   text-align: right;
 }
 
@@ -572,27 +555,27 @@ h3 {
   text-transform: none;
 }
 
+.price-table thead .num span {
+  white-space: nowrap;
+}
+
 .price-table tbody th,
 .price-table tbody td {
-  padding: 13px 16px;
+  padding: 9px 16px;
   border-top: 1px solid #ddd6c5;
   font-weight: 400;
   text-align: left;
   vertical-align: middle;
 }
 
+.price-table tbody th + td,
+.price-table tbody td + td {
+  border-left: 1px solid #ddd6c5;
+}
+
 .price-table tbody tr:first-child th,
 .price-table tbody tr:first-child td {
   border-top: 0;
-}
-
-.row-process {
-  width: 32%;
-  border-right: 1px solid #ddd6c5;
-}
-
-.price-table td.fmt {
-  width: 26%;
 }
 
 .process-name {
@@ -607,21 +590,6 @@ h3 {
   font-size: 12.5px;
 }
 
-.row-filetype {
-  width: 18%;
-  border-right: 1px solid #ddd6c5;
-  background: #fdfaf2;
-  font-family: Oswald, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.price-table td.fmt {
-  color: #333;
-}
-
 .price-table td.num {
   border-left: 1px solid #ddd6c5;
   font-size: 16px;
@@ -631,21 +599,35 @@ h3 {
   white-space: nowrap;
 }
 
-.price-table tbody tr:hover td,
-.price-table tbody tr:hover th {
-  background: #fffaea;
+.price-table tbody tr:nth-child(even) {
+  background: var(--yellow-soft);
 }
 
-.table-caption {
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 13px;
+.price-details {
+  margin: 9px 0;
+  border: 1px solid var(--line-soft);
+  background: #fffcf4;
+}
+
+.price-details summary {
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.price-details summary:hover {
+  background: var(--yellow-soft);
+}
+
+.price-details .table-wrap {
+  margin: 0 10px 10px;
 }
 
 /* ── Сноски и примечания ───────────────────────────────────────────────── */
 
 .notes-block {
-  margin-top: 26px;
+  margin-top: 13px;
 }
 
 .notes {
@@ -669,12 +651,8 @@ h3 {
   content: '—';
 }
 
-.notes--tight li {
-  margin-bottom: 4px;
-}
-
 .extra-title {
-  margin: 26px 0 10px;
+  margin: 16px 0 5px;
   font-family: Oswald, sans-serif;
   font-size: 15px;
   font-weight: 500;
@@ -683,15 +661,10 @@ h3 {
 }
 
 .footnote {
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   color: #5d5d5d;
   font-size: 13px;
   line-height: 1.6;
-}
-
-.ref {
-  color: var(--black);
-  font-weight: 700;
 }
 
 /* ── Плашки ────────────────────────────────────────────────────────────── */
@@ -734,7 +707,7 @@ h3 {
   margin: 0;
   padding: 22px 0 0;
   border-top: 1px solid var(--line-soft);
-  color: #8a8a8a;
+  color: var(--muted);
   font-size: 12.5px;
 }
 
@@ -899,28 +872,8 @@ h3 {
     padding: 30px 0 26px;
   }
 
-  .hero-facts {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .hero-facts > div {
-    display: flex;
-    gap: 10px;
-    align-items: baseline;
-  }
-
-  .hero-facts dt {
-    margin: 0;
-    min-width: 150px;
-  }
-
-  .section-head {
-    gap: 12px;
-  }
-
-  .section-num {
-    margin-top: 2px;
+  .price-currency {
+    display: none;
   }
 
   .footer-grid {
@@ -938,19 +891,37 @@ h3 {
 }
 
 @media (max-width: 620px) {
+  :root {
+    --toc-offset: 94px;
+  }
+
+  .site-nav-list {
+    scrollbar-width: thin;
+    scrollbar-color: #8a8a8a var(--black);
+  }
+
+  .toc-list {
+    flex-wrap: wrap;
+    gap: 0 16px;
+    padding: 4px 0;
+  }
+
+  .toc-list a {
+    padding: 5px 0 3px;
+    font-size: 13px;
+  }
+
   .price-table {
-    min-width: 0;
     font-size: 13.5px;
   }
 
   .price-table thead th {
     padding: 10px 8px;
-    font-size: 10.5px;
-    letter-spacing: 0.03em;
+    font-size: 12px;
   }
 
   .price-table thead th span {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .price-table tbody th,
@@ -968,12 +939,6 @@ h3 {
 
   .process-time {
     font-size: 11px;
-  }
-
-  .row-process,
-  .row-filetype,
-  .price-table td.fmt {
-    width: auto;
   }
 }
 

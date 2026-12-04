@@ -1,126 +1,98 @@
-/* FOTOLAB price page — подсветка раздела и поиск по прайсу. */
 (() => {
   'use strict';
 
-  /* ── Активный раздел в навигации ─────────────────────────────────────── */
+  const toc = document.querySelector('.toc');
+  const links = [...toc.querySelectorAll('.toc-list a')];
+  const sections = links.map((link) => document.querySelector(link.hash));
 
-  const tocLinks = [...document.querySelectorAll('.toc-list a')];
-  const sections = tocLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && sections.length) {
-    const byId = new Map(tocLinks.map((l) => [l.getAttribute('href').slice(1), l]));
+  if ('IntersectionObserver' in window) {
     const visible = new Set();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) visible.add(entry.target.id);
-          else visible.delete(entry.target.id);
-        });
-        // Подсвечиваем первый раздел из тех, что сейчас в кадре.
-        const current = sections.find((s) => visible.has(s.id));
-        tocLinks.forEach((l) => l.classList.toggle('is-active', current && l === byId.get(current.id)));
-      },
-      { rootMargin: '-30% 0px -55% 0px', threshold: 0 },
-    );
-
-    sections.forEach((s) => observer.observe(s));
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) visible.add(target);
+        else visible.delete(target);
+      }
+      const current = sections.find((section) => visible.has(section));
+      links.forEach((link, index) => {
+        if (sections[index] === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    sections.forEach((section) => observer.observe(section));
   }
 
-  /* ── Поиск по прайсу ─────────────────────────────────────────────────── */
+  function openLinkedDetails() {
+    if (location.hash === '#push-pull') document.getElementById('push-pull').open = true;
+  }
+  window.addEventListener('hashchange', openLinkedDetails);
+  document.querySelector('a[href="#push-pull"]').addEventListener('click', () => {
+    document.getElementById('push-pull').open = true;
+  });
+  openLinkedDetails();
 
   const form = document.getElementById('price-search');
   const input = document.getElementById('price-search-input');
-  const toc = document.querySelector('.toc');
   const status = document.getElementById('search-status');
   const statusQuery = document.getElementById('search-query');
   const reset = document.getElementById('search-reset');
+  const empty = document.getElementById('search-empty');
+  const details = [...document.querySelectorAll('.price-details')];
+  const normalize = (text) => text.toLowerCase().replaceAll('ё', 'е').replaceAll('×', 'x');
+  const tables = [...document.querySelectorAll('[data-price-table]')].map((element) => {
+    const label = element.querySelector('caption').textContent;
+    const rows = [...element.querySelectorAll('tbody tr')].map((row) => ({
+      row,
+      text: normalize([label, row.textContent, row.dataset.searchTerms].join(' ')),
+    }));
+    return { element, rows };
+  });
+  let savedDetails;
 
-  if (!form || !input) return;
+  function apply(query) {
+    const terms = normalize(query.trim()).split(/\s+/).filter(Boolean);
+    const active = terms.length > 0;
+    if (active && !savedDetails) savedDetails = new Map(details.map((item) => [item, item.open]));
 
-  /** Группы строк таблицы: строка с rowspan + её «хвост». */
-  const collectGroups = (table) => {
-    const rows = [...table.tBodies[0].rows];
-    const groups = [];
-    let i = 0;
-    while (i < rows.length) {
-      const cell = rows[i].querySelector('th[rowspan]');
-      const span = cell ? Math.max(1, parseInt(cell.getAttribute('rowspan'), 10) || 1) : 1;
-      groups.push({ rows: rows.slice(i, i + span), table });
-      i += span;
+    toc.classList.toggle('is-searching', active);
+    status.hidden = !active;
+    statusQuery.textContent = query.trim();
+
+    for (const { element, rows } of tables) {
+      for (const { row, text } of rows) row.hidden = !terms.every((term) => text.includes(term));
+      element.hidden = rows.every(({ row }) => row.hidden);
     }
-    return groups;
-  };
-
-  const groups = [...document.querySelectorAll('.price-table')].flatMap(collectGroups);
-  const sectionEls = [...document.querySelectorAll('.price-section')];
-
-  const empty = document.createElement('p');
-  empty.className = 'search-empty';
-  empty.hidden = true;
-  empty.textContent = 'По вашему запросу ничего не нашлось. Попробуйте «C-41», «120» или «TIFF».';
-  document.querySelector('.content')?.prepend(empty);
-
-  const apply = (query) => {
-    const q = query.trim().toLowerCase();
-    const active = q.length > 0;
-
-    toc?.classList.toggle('is-searching', active);
-    if (status) status.hidden = !active;
-    if (statusQuery) statusQuery.textContent = query.trim();
-
-    let total = 0;
-    for (const group of groups) {
-      const haystack = group.rows.map((r) => r.textContent.toLowerCase()).join(' ');
-      const match = !active || haystack.includes(q);
-      group.rows.forEach((row) => {
-        row.hidden = !match;
-      });
-      if (match && active) total += 1;
+    for (const item of details) {
+      item.hidden = active && !item.querySelector('[data-price-table]:not([hidden])');
+      if (savedDetails) item.open = active ? !item.hidden : savedDetails.get(item);
     }
-
-    for (const section of sectionEls) {
-      const hasVisible = [...section.querySelectorAll('.price-table tbody tr')].some((r) => !r.hidden);
-      section.hidden = active && !hasVisible;
+    for (const section of sections) {
+      section.hidden = active && !section.querySelector('[data-price-table]:not([hidden])');
     }
-
-    empty.hidden = !active || total > 0;
-  };
+    empty.hidden = !active || sections.some((section) => !section.hidden);
+    if (!active) savedDetails = undefined;
+  }
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     apply(input.value);
+    if (input.value.trim()) toc.scrollIntoView({ block: 'start' });
   });
-
   input.addEventListener('input', () => {
-    // Пустое поле мгновенно возвращает полный прайс.
-    if (input.value.trim() === '') apply('');
+    if (!input.value.trim()) apply('');
   });
-
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       input.value = '';
       apply('');
-      input.blur();
     }
   });
-
-  reset?.addEventListener('click', () => {
+  reset.addEventListener('click', () => {
     input.value = '';
     apply('');
     input.focus();
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === '/' && document.activeElement !== input) {
-      event.preventDefault();
-      input.focus();
-    }
-  });
-
-  const query = new URLSearchParams(window.location.search).get('q');
+  const query = new URLSearchParams(location.search).get('q');
   if (query) {
     input.value = query;
     apply(query);

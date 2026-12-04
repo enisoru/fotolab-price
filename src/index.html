@@ -22,28 +22,11 @@
           <span>Прайс-лист</span>
         </nav>
 
-        <h1 class="hero-title">Прайс-лист</h1>
-        <p class="hero-lead">Проявка и сканирование плёнки. Цены действуют с {{PRICE_DATE}}, работаем с процессами C-41, ECN-2 и D-76.</p>
-
+        <h1 class="hero-title">Проявка и сканирование</h1>
         <div class="hero-actions">
-          <a class="btn btn--dark" href="https://fotolab.ru/api/price/download">Скачать PDF-прейскурант</a>
+          <a class="btn btn--dark" href="https://fotolab.ru/api/price/download">Скачать полный прайс (PDF)</a>
           <a class="btn btn--ghost" href="https://fotolab.ru/service/proyavka-i-skanirovanie-plenki">Все услуги с плёнкой</a>
         </div>
-
-        <dl class="hero-facts">
-          <div>
-            <dt>Оборудование</dt>
-            <dd>Noritsu HS-1800</dd>
-          </div>
-          <div>
-            <dt>Готовность плёнки</dt>
-            <dd>1–3 часа</dd>
-          </div>
-          <div>
-            <dt>Хранение негативов</dt>
-            <dd>30 календарных дней</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
@@ -54,16 +37,18 @@
           <li><a href="#dev">Только проявка</a></li>
           <li><a href="#scan">Только сканирование</a></li>
         </ul>
-        <p class="search-status" id="search-status" hidden>
+        <span class="price-currency">Цены в рублях</span>
+        <p class="search-status" id="search-status" aria-live="polite" hidden>
           Показаны позиции по запросу «<span id="search-query"></span>». <button type="button" class="link-button" id="search-reset">Сбросить</button>
         </p>
       </div>
     </nav>
 
     <div class="container content">
+      <p class="search-empty" id="search-empty" hidden>Услуги по этому запросу не найдены.</p>
 <!--{{SECTIONS}}-->
 
-      <p class="legal">{{LEGAL}}</p>
+      <p class="legal">Условия и сроки из прейскуранта ООО «ФотоЛаб.ру» от 04.09.2026. Цены указаны в рублях и могут меняться без предварительного уведомления.</p>
     </div>
   </main>
 
