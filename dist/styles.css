@@ -130,7 +130,7 @@ h3 {
 .price-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'heading' 'navigation' 'price';
+  grid-template-areas: 'heading' 'sidebar' 'price';
   width: calc(100% - 16px);
   max-width: var(--price-max-width);
   margin-inline: auto;
@@ -140,10 +140,6 @@ h3 {
 
 .hero {
   grid-area: heading;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
   padding: 20px 0 16px;
 }
 
@@ -152,7 +148,7 @@ h3 {
 }
 
 .btn {
-  display: inline-block;
+  justify-self: end;
   padding: 12px 20px;
   border-radius: 4px;
   background: #000;
@@ -168,7 +164,7 @@ h3 {
     --sidebar-width: 224px;
     --column-gap: 32px;
     grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
-    grid-template-areas: 'heading .' 'price navigation';
+    grid-template-areas: 'heading sidebar' 'price sidebar';
     column-gap: var(--column-gap);
     width: calc(100% - 40px);
     max-width: calc(var(--price-max-width) + var(--sidebar-width) + var(--column-gap));
@@ -177,22 +173,25 @@ h3 {
   .hero-title { font-size: 32px; line-height: 40px; }
 }
 
-@media (max-width: 359px) {
-  .hero { flex-wrap: wrap; }
-}
-
 /* ── Навигация по разделам ─────────────────────────────────────────────── */
 
-.toc {
-  grid-area: navigation;
+.price-sidebar {
+  grid-area: sidebar;
   align-self: start;
+  display: grid;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
 @media (min-width: 768px) {
-  .toc {
+  .price-sidebar {
     position: sticky;
     top: calc(var(--site-nav-height) + 18px);
+    padding-top: 20px;
+  }
+
+  .price-sidebar .btn {
+    justify-self: stretch;
   }
 }
 
@@ -221,12 +220,6 @@ h3 {
   border-left-color: var(--yellow);
   background: var(--yellow-soft);
   color: var(--black);
-}
-
-.price-currency {
-  margin: 10px 0 0 12px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .search-status {
@@ -320,10 +313,6 @@ h3 {
   margin: 0;
   color: var(--muted);
   font-size: 15px;
-}
-
-.scan-lead {
-  margin: 0 0 8px;
 }
 
 .table-wrap {
@@ -574,8 +563,7 @@ h3 {
   }
 
   .site-nav,
-  .toc,
-  .hero .btn,
+  .price-sidebar,
   .header-search,
   .header-actions {
     display: none !important;

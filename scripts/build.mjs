@@ -12,7 +12,7 @@ const processes = new Map([
   [1, { title: 'C-41, цветные негативы', time: '1–3 часа' }],
   [3, { title: 'ECN-2, цветная киноплёнка', time: '1 сутки' }],
   [4, { title: 'C-41*, киноплёнка', time: '1 сутки' }],
-  [2, { title: 'D-76, ч/б негативы', time: '1 сутки' }],
+  [2, { title: 'D-76, ЧБ негативы', time: '1 сутки' }],
 ]);
 const formats = new Map([
   ['135', '135'], ['120', '120'], ['220', '220'],
@@ -21,7 +21,7 @@ const formats = new Map([
 const fileTypes = new Map([[1, 'JPG'], [2, 'TIFF 8 bit'], [3, 'TIFF 16 bit']]);
 const scanSizes = ['20x30', '40x60'];
 const priceFormat = new Intl.NumberFormat('ru-RU');
-const framePriceUrl = 'https://fotolab.ru/api/price/view#page=2';
+const pdfUrl = 'https://fotolab.ru/api/price/view';
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (char) => ({
@@ -149,7 +149,7 @@ function packageTable(file) {
     const { title, time } = processes.get(process);
     return `<tr>${rowLabel(title, `${formatLabel(formats)} · ${time}`)}${priceCells(prices)}</tr>`;
   });
-  return priceTable(`Проявка + сканирование, ${file}`, [{ title: 'Процесс', detail: `Тип плёнки · срок · ${file}` }, ...scanHead], rows);
+  return priceTable(`Проявка + сканирование, ${file}`, [{ title: 'Процесс', detail: file }, ...scanHead], rows);
 }
 
 function developmentTable(isStandard) {
@@ -159,7 +159,7 @@ function developmentTable(isStandard) {
     const { title, time } = processes.get(process);
     return `<tr>${rowLabel(title, isStandard ? time : '')}<td>${esc(formatLabel(formats))}</td>${priceCells(prices)}</tr>`;
   });
-  return priceTable(isStandard ? 'Только проявка фотоплёнки' : 'Стоимость PUSH / PULL', [
+  return priceTable(isStandard ? 'Только проявка фотоплёнки' : 'Доплата за PUSH / PULL', [
     { title: 'Процесс' }, { title: 'Тип плёнки' }, ...headings.map((title) => ({ title, numeric: true })),
   ], rows);
 }
@@ -167,11 +167,15 @@ function developmentTable(isStandard) {
 function scanningTable(file) {
   const rows = scanRows(file).map(({ formats, prices, processIds }) => {
     const processNames = processIds.map((id) => processes.get(id).title).join(' / ');
-    const detail = processIds.length === processes.size ? '' : processNames;
-    return `<tr data-search-terms="${esc(processNames)}">${rowLabel(formatLabel(formats), detail)}${priceCells(prices)}</tr>`;
+    const details = [];
+    if (file === 'JPG' && formats.every((format) => format === '135' || format === '120')) {
+      details.push('Сканирование плёнки целиком (нерезанная), 1–3 часа');
+    }
+    if (processIds.length < processes.size) details.push(processNames);
+    return `<tr data-search-terms="${esc(processNames)}">${rowLabel(formatLabel(formats), details.join(' · '))}${priceCells(prices)}</tr>`;
   });
   if (file === 'JPG') {
-    rows.push(`<tr>${rowLabel('Покадровое сканирование')}<td colspan="2"><a class="text-link" href="${framePriceUrl}">Цены в PDF</a></td></tr>`);
+    rows.push(`<tr>${rowLabel('Покадровое сканирование')}<td colspan="2"><a class="text-link" href="${pdfUrl}#page=1">Цены в PDF</a></td></tr>`);
   }
   return priceTable(`Только сканирование, ${file}`, [{ title: 'Тип плёнки', detail: file }, ...scanHead], rows);
 }
@@ -192,8 +196,11 @@ const sections = `
       ${notesList(['Срочное сканирование: +50% к стоимости.', 'Срочная проявка только для C-41: +50% к стоимости.'])}
       ${c41Note}
       <h3 class="extra-title">Дополнительные услуги</h3>
-      ${notesList(['Упаковка плёнки в принт-файл: +105 руб.', 'Упаковка плёнки в рулонный сливер: +42 руб.'])}
-      <p class="footnote"><a class="text-link" href="#push-pull">Стоимость PUSH / PULL</a></p>
+      <ul class="notes">
+        <li>Упаковка плёнки в принт-файл: +105 руб.</li>
+        <li>Упаковка плёнки в рулонный сливер: +42 руб.</li>
+        <li><a class="text-link" href="#push-pull">Доплата за PUSH / PULL</a></li>
+      </ul>
     </div>
   </section>
 
@@ -202,7 +209,7 @@ const sections = `
     ${developmentTable(true)}
     <div class="notes-block">
       <h3 class="extra-title">Дополнительные услуги</h3>
-      <details class="price-details" id="push-pull"><summary>Стоимость PUSH / PULL</summary>${developmentTable(false)}</details>
+      <details class="price-details" id="push-pull"><summary>Доплата за PUSH / PULL</summary>${developmentTable(false)}</details>
       ${notesList(['Срочное выполнение только для C-41: +50% к стоимости.'])}
       <p class="footnote">Мы относимся к вашим фотоплёнкам с предельной аккуратностью, тем не менее, при наступлении форс-мажорных обстоятельств, приведших к порче вашей фотоплёнки, лаборатория компенсирует только стоимость катушки такой же не отснятой фотоплёнки.</p>
       ${c41Note}
@@ -211,14 +218,13 @@ const sections = `
 
   <section class="price-section" id="scan">
     ${sectionHead('Только сканирование фотоплёнки', 'Оборудование: сканер Noritsu HS-1800')}
-    <p class="section-lead scan-lead">Сканирование плёнки целиком (нерезанной) · 1–3 часа</p>
     ${scanningTable('JPG')}
     ${tableDetails('Тарифы с TIFF 8 bit и TIFF 16 bit', tiffTypes.map(scanningTable).join(''))}
     <div class="notes-block">
       ${notesList(['Срочность: +50%.'])}
       <h3 class="extra-title">Важная информация</h3>
       ${notesList(['Минимальный отрезок плёнки тип 135: 3 кадра.', 'Минимальный отрезок плёнки тип 120: 2 кадра.'])}
-      <p class="footnote">Если плёнка нарезана на отрезки меньшей длины, см. раздел <a class="text-link" href="${framePriceUrl}">«Сканирование плёнок по 1 кадру»</a>.</p>
+      <p class="footnote">Если плёнка нарезана на отрезки меньшей длины, см. раздел <a class="text-link" href="${pdfUrl}#page=2">«Сканирование плёнок по 1 кадру»</a>.</p>
     </div>
     <div class="callouts">
       <p class="callout callout--text">Сроки исполнения могут изменяться в зависимости от загруженности лаборатории</p>
