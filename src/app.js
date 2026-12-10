@@ -1,34 +1,11 @@
+import { mountPriceNavigation } from './price-navigation.js';
+
 (() => {
-  'use strict';
+  const price = document.querySelector('.film-price');
+  mountPriceNavigation(price);
 
-  const toc = document.querySelector('.toc');
-  const links = [...toc.querySelectorAll('.toc-list a')];
-  const sections = links.map((link) => document.querySelector(link.hash));
-
-  if ('IntersectionObserver' in window) {
-    const visible = new Set();
-    const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) visible.add(target);
-        else visible.delete(target);
-      }
-      const current = sections.find((section) => visible.has(section));
-      links.forEach((link, index) => {
-        if (sections[index] === current) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-30% 0px -55% 0px' });
-    sections.forEach((section) => observer.observe(section));
-  }
-
-  function openLinkedDetails() {
-    if (location.hash === '#push-pull') document.getElementById('push-pull').open = true;
-  }
-  window.addEventListener('hashchange', openLinkedDetails);
-  document.querySelector('a[href="#push-pull"]').addEventListener('click', () => {
-    document.getElementById('push-pull').open = true;
-  });
-  openLinkedDetails();
+  const toc = price.querySelector('.toc');
+  const sections = [...price.querySelectorAll('.price-section')];
 
   const menuToggle = document.querySelector('.mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
@@ -66,13 +43,13 @@
     showMenu(false);
     searchDialog.close();
   });
-  const status = document.getElementById('search-status');
-  const statusQuery = document.getElementById('search-query');
-  const reset = document.getElementById('search-reset');
-  const empty = document.getElementById('search-empty');
-  const details = [...document.querySelectorAll('.price-details')];
+  const status = price.querySelector('#search-status');
+  const statusQuery = price.querySelector('#search-query');
+  const reset = price.querySelector('#search-reset');
+  const empty = price.querySelector('#search-empty');
+  const details = [...price.querySelectorAll('.price-details')];
   const normalize = (text) => text.toLowerCase().replaceAll('ё', 'е').replaceAll('×', 'x');
-  const tables = [...document.querySelectorAll('[data-price-table]')].map((element) => {
+  const tables = [...price.querySelectorAll('[data-price-table]')].map((element) => {
     const label = element.querySelector('caption').textContent;
     const rows = [...element.querySelectorAll('tbody tr')].map((row) => ({
       row,

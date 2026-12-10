@@ -1,0 +1,494 @@
+.film-price {
+  --yellow: #fcb912;
+  --yellow-soft: #fff8e4;
+  --black: #000;
+  --muted: #6f6f6f;
+  --line: #0d0d0d;
+  --line-soft: #e7e2d4;
+  --accent: #d9480f;
+  --price-max-width: 890px;
+  color: #000;
+  font: 400 16px/1.5 Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.film-price *,
+.film-price *::before,
+.film-price *::after { box-sizing: border-box; }
+
+.film-price a { color: inherit; text-decoration: none; }
+.film-price :is(h1, h2, h3) { margin: 0; }
+.film-price :is(.price-section, .search-status, #push-pull) {
+  scroll-margin-top: var(--film-price-scroll-margin, var(--film-price-sticky-offset, 18px));
+}
+
+.film-price .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.film-price .price-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'heading' 'sidebar' 'price';
+  width: calc(100% - 16px);
+  max-width: var(--price-max-width);
+  margin-inline: auto;
+}
+
+/* ── Заголовок страницы ─────────────────────────────────────────────────── */
+
+.film-price .hero {
+  grid-area: heading;
+  padding: 20px 0 16px;
+}
+
+.film-price .hero-title {
+  font: 400 24px/28px Oswald, sans-serif;
+}
+
+.film-price .btn {
+  justify-self: end;
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.film-price .btn:hover { background: #282828; }
+
+@media (min-width: 768px) {
+  .film-price .price-layout {
+    --sidebar-width: 224px;
+    --column-gap: 32px;
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+    grid-template-areas: 'heading sidebar' 'price sidebar';
+    column-gap: var(--column-gap);
+    width: calc(100% - 40px);
+    max-width: calc(var(--price-max-width) + var(--sidebar-width) + var(--column-gap));
+  }
+
+  .film-price .hero-title { font-size: 32px; line-height: 40px; }
+}
+
+/* ── Навигация по разделам ─────────────────────────────────────────────── */
+
+.film-price .price-sidebar {
+  grid-area: sidebar;
+  align-self: start;
+  display: grid;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (min-width: 768px) {
+  .film-price .price-sidebar {
+    position: sticky;
+    top: var(--film-price-sticky-offset, 18px);
+    padding-top: 20px;
+  }
+
+  .film-price .price-sidebar .btn {
+    justify-self: stretch;
+  }
+}
+
+.film-price .toc-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--line-soft);
+}
+
+.film-price .toc-list a {
+  display: block;
+  padding: 8px 12px;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  color: #4a4a4a;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.film-price .toc-list a:hover {
+  color: var(--black);
+}
+
+.film-price .toc-list a[aria-current] {
+  border-left-color: var(--yellow);
+  background: var(--yellow-soft);
+  color: var(--black);
+}
+
+.film-price .search-status {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.film-price .search-empty {
+  margin: 22px 0 8px;
+  padding: 14px 18px;
+  border-left: 3px solid var(--yellow);
+  background: var(--yellow-soft);
+  color: #4a4a4a;
+  font-size: 14.5px;
+}
+
+.film-price .search-empty[hidden] {
+  display: none;
+}
+
+.film-price .link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--black);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.film-price .text-link {
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* ── Секции и таблицы ──────────────────────────────────────────────────── */
+
+.film-price .content {
+  grid-area: price;
+  max-width: var(--price-max-width);
+  min-width: 0;
+  padding-bottom: 64px;
+}
+
+.film-price .price-section {
+  padding: 34px 0 42px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.film-price .price-section:first-of-type {
+  padding-top: 0;
+}
+
+.film-price .price-section:last-of-type {
+  border-bottom: 0;
+}
+
+.film-price .price-section[hidden] {
+  display: none;
+}
+
+.film-price .section-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 15px;
+}
+
+.film-price .section-title::before {
+  display: inline-block;
+  width: 0.52em;
+  height: 0.52em;
+  margin-right: 0.36em;
+  background: var(--black);
+  content: '';
+}
+
+.film-price .section-title {
+  font-family: Oswald, sans-serif;
+  font-size: clamp(21px, 2.4vw, 28px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.film-price .section-lead {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.film-price .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+  -webkit-overflow-scrolling: touch;
+}
+
+.film-price .price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.film-price .price-table thead th {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--yellow);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.film-price .price-table thead th + th {
+  border-left: 1px solid var(--line);
+}
+
+.film-price .price-table thead th.num {
+  width: 22%;
+  text-align: right;
+}
+
+.film-price .price-table thead th span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  opacity: 0.7;
+  text-transform: none;
+}
+
+.film-price .price-table thead .num span {
+  white-space: nowrap;
+}
+
+.film-price .price-table tbody th,
+.film-price .price-table tbody td {
+  padding: 9px 16px;
+  border-top: 1px solid #ddd6c5;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.film-price .price-table tbody th + td,
+.film-price .price-table tbody td + td {
+  border-left: 1px solid #ddd6c5;
+}
+
+.film-price .price-table tbody tr:first-child th,
+.film-price .price-table tbody tr:first-child td {
+  border-top: 0;
+}
+
+.film-price .process-name {
+  display: block;
+  font-weight: 500;
+}
+
+.film-price .process-time {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.film-price .price-table td.num {
+  border-left: 1px solid #ddd6c5;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.film-price .price-table tbody tr:nth-child(even) {
+  background: var(--yellow-soft);
+}
+
+.film-price .price-details {
+  margin: 9px 0;
+  border: 1px solid var(--line-soft);
+  background: #fffcf4;
+}
+
+.film-price .price-details summary {
+  padding: 10px 15px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.film-price .price-details summary:hover {
+  background: var(--yellow-soft);
+}
+
+.film-price .price-details .table-wrap {
+  margin: 0 10px 10px;
+}
+
+/* ── Сноски и примечания ───────────────────────────────────────────────── */
+
+.film-price .notes-block {
+  margin-top: 13px;
+}
+
+.film-price .notes {
+  margin: 0;
+  padding: 0;
+  color: #2b2b2b;
+  font-size: 14.5px;
+  list-style: none;
+}
+
+.film-price .notes li {
+  position: relative;
+  margin: 0 0 7px;
+  padding-left: 20px;
+}
+
+.film-price .notes li::before {
+  position: absolute;
+  left: 0;
+  color: var(--black);
+  content: '—';
+}
+
+.film-price .extra-title {
+  margin: 16px 0 5px;
+  font-family: Oswald, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.film-price .footnote {
+  margin: 8px 0 0;
+  color: #5d5d5d;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ── Плашки ────────────────────────────────────────────────────────────── */
+
+.film-price .callouts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 34px;
+}
+
+.film-price .callout {
+  margin: 0;
+}
+
+.film-price .callout--text {
+  max-width: 460px;
+  padding: 16px 20px;
+  border-left: 3px solid var(--accent);
+  background: #fdf2ee;
+  color: #a5391a;
+  font-size: 14.5px;
+}
+
+.film-price .callout--mark {
+  display: flex;
+  align-items: center;
+  padding: 16px 22px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: Oswald, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ── Правовая строка ───────────────────────────────────────────────────── */
+
+.film-price .legal {
+  margin: 0;
+  padding: 22px 0 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* ── Адаптив ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 620px) {
+  .film-price .price-table {
+    font-size: 13.5px;
+  }
+
+  .film-price .price-table thead th {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .film-price .price-table thead th span {
+    font-size: 9px;
+  }
+
+  .film-price .price-table tbody th,
+  .film-price .price-table tbody td {
+    padding: 11px 8px;
+  }
+
+  .film-price .price-table td.num {
+    font-size: 14px;
+  }
+
+  .film-price .process-name {
+    font-size: 13.5px;
+  }
+
+  .film-price .process-time {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 560px) {
+  .film-price .callouts {
+    flex-direction: column;
+  }
+}
+
+/* ── Печать ────────────────────────────────────────────────────────────── */
+
+@media print {
+  .film-price .price-layout {
+    display: block;
+    width: 100%;
+    max-width: var(--price-max-width);
+  }
+
+  .film-price .price-sidebar { display: none; }
+
+  .film-price .price-section {
+    padding: 20px 0;
+    break-inside: avoid;
+  }
+
+  .film-price .price-table {
+    min-width: 0;
+    font-size: 11px;
+  }
+
+  .film-price .price-table thead th {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .film-price .section-title {
+    font-size: 22px;
+  }
+
+  .film-price a {
+    text-decoration: none;
+  }
+}
